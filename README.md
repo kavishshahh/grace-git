@@ -36,6 +36,12 @@ The REPL supports history, arrow-key navigation, `exit`, `quit`, and Ctrl+C.
 
 Download a binary from the [latest GitHub release](https://github.com/kavishshahh/grace-git/releases/latest), or use the installer for your OS.
 
+Windows:
+
+Download `GraceSetup-<version>-windows-amd64.exe` from the latest release, open it, then follow the installer. It installs Grace and adds it to your user PATH automatically. Open a new terminal after installation and run `grace inspect`.
+
+If you download the Windows zip manually, extract it first, right-click `install.ps1`, choose "Run with PowerShell", then open a new terminal.
+
 macOS and Linux:
 
 ```sh
@@ -69,6 +75,8 @@ GitHub Actions will publish release archives for:
 | Linux | arm64 | `grace_<version>_linux_arm64.tar.gz` |
 | Windows | amd64 | `grace_<version>_windows_amd64.zip` |
 | Windows | arm64 | `grace_<version>_windows_arm64.zip` |
+| Windows installer | amd64 | `GraceSetup-<version>-windows-amd64.exe` |
+| Windows installer | arm64 | `GraceSetup-<version>-windows-arm64.exe` |
 
 ## Development
 

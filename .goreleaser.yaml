@@ -33,6 +33,11 @@ archives:
       - goos: windows
         formats:
           - zip
+    files:
+      - README.md
+      - LICENSE
+      - src: scripts/install-local.ps1
+        dst: install.ps1
 
 checksum:
   name_template: "checksums.txt"

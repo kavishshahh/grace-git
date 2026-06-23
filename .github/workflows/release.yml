@@ -30,3 +30,59 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  windows-installer:
+    needs: goreleaser
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            goarch: amd64
+            installer_arch: x64
+          - arch: arm64
+            goarch: arm64
+            installer_arch: arm64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build Grace
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/windows-${{ matrix.arch }} | Out-Null
+          $env:CGO_ENABLED = "0"
+          $env:GOOS = "windows"
+          $env:GOARCH = "${{ matrix.goarch }}"
+          go build -ldflags="-s -w" -o build/windows-${{ matrix.arch }}/grace.exe .
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $version = "${env:GITHUB_REF_NAME}".TrimStart("v")
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc installer/windows/grace.iss `
+            /DMyAppVersion="$version" `
+            /DBinaryPath="$PWD\build\windows-${{ matrix.arch }}\grace.exe" `
+            /DOutputDir="$PWD\dist" `
+            /DOutputBaseFilename="GraceSetup-$version-windows-${{ matrix.arch }}" `
+            /DInstallerArch="${{ matrix.installer_arch }}"
+
+      - name: Upload installer to release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $asset = Get-ChildItem -Path dist -Filter "GraceSetup-*-windows-${{ matrix.arch }}.exe" | Select-Object -First 1
+          if (-not $asset) {
+            throw "Installer asset was not created."
+          }
+          gh release upload "${env:GITHUB_REF_NAME}" $asset.FullName --clobber

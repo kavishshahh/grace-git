@@ -1,10 +1,75 @@
 # Grace
 
-Grace turns Git into a royal language.
+Turn Git into a royal language.
 
-It is a cross-platform CLI wrapper around Git. Grace does not replace Git or reimplement version control; it runs ordinary Git commands and narrates common outcomes with a polished medieval tone.
+Grace is a cross-platform CLI that wraps Git in a medieval command style. You still get real Git under the hood, but the experience feels more like commanding a kingdom than interrogating a repository.
 
-## Commands
+```sh
+grace inspect
+grace proclaim "Fix login bug"
+grace dispatch
+```
+
+```text
+🏰 The kingdom has matters awaiting Your Majesty's judgment.
+
+📜 Your decree has been sealed within the Royal Archives.
+
+⚔️  The decree has reached the distant kingdom.
+```
+
+## The Idea
+
+Git is powerful. Git is everywhere. Git is also, occasionally, a tiny bureaucratic thundercloud.
+
+Grace keeps Git fully intact and adds a more delightful layer on top:
+
+- `status` becomes `inspect`
+- `commit` becomes `proclaim`
+- `push` becomes `dispatch`
+- `pull` becomes `summon`
+- branches become thrones
+- logs become chronicles
+
+No repository changes. No replacement version control system. Just Git, wearing a crown.
+
+## Install
+
+Download the latest release from:
+
+[github.com/kavishshahh/grace-git/releases/latest](https://github.com/kavishshahh/grace-git/releases/latest)
+
+### Windows
+
+Download:
+
+```text
+GraceSetup-<version>-windows-amd64.exe
+```
+
+Open it, click through the installer, then open a new terminal:
+
+```powershell
+grace inspect
+```
+
+The installer places Grace in your user programs folder and adds it to your PATH automatically.
+
+If you prefer PowerShell:
+
+```powershell
+iwr https://raw.githubusercontent.com/kavishshahh/grace-git/master/scripts/install.ps1 -UseB | iex
+```
+
+### macOS and Linux
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kavishshahh/grace-git/master/scripts/install.sh | sh
+```
+
+The installer uses `/usr/local/bin` when writable, otherwise `~/.local/bin`.
+
+## Royal Commands
 
 | Grace | Git |
 | --- | --- |
@@ -22,47 +87,77 @@ It is a cross-platform CLI wrapper around Git. Grace does not replace Git or rei
 | `grace pardon <revision>` | `git revert <revision>` |
 | `grace decree <tag>` | `git tag <tag>` |
 
-## Interactive Court
+## A Royal Session
 
-Run Grace without arguments to enter the Royal Court REPL:
+```sh
+grace inspect
+```
+
+```text
+🏰 Peace reigns throughout the kingdom.
+
+No matters require Your Majesty's attention.
+```
+
+```sh
+grace appoint feature/auth
+```
+
+```text
+👑 You now preside over the throne of 'feature/auth'.
+```
+
+```sh
+grace proclaim "Add login validation"
+```
+
+```text
+📜 Your decree has been sealed within the Royal Archives.
+```
+
+```sh
+grace dispatch
+```
+
+```text
+⚔️  The decree has reached the distant kingdom.
+```
+
+## The Royal Court
+
+Run Grace with no command to enter interactive court mode:
 
 ```sh
 grace
 ```
 
-The REPL supports history, arrow-key navigation, `exit`, `quit`, and Ctrl+C.
+```text
+👑 Welcome back, Your Majesty.
 
-## Install
+The Royal Court awaits your command.
 
-Download a binary from the [latest GitHub release](https://github.com/kavishshahh/grace-git/releases/latest), or use the installer for your OS.
-
-Windows:
-
-Download `GraceSetup-<version>-windows-amd64.exe` from the latest release, open it, then follow the installer. It installs Grace and adds it to your user PATH automatically. Open a new terminal after installation and run `grace inspect`.
-
-If you download the Windows zip manually, extract it first, right-click `install.ps1`, choose "Run with PowerShell", then open a new terminal.
-
-macOS and Linux:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/kavishshahh/grace-git/master/scripts/install.sh | sh
+> inspect
+> proclaim "Polish the README"
+> dispatch
 ```
 
-Windows PowerShell:
+The court supports command history, arrow-key navigation, `exit`, `quit`, and Ctrl+C.
 
-```powershell
-iwr https://raw.githubusercontent.com/kavishshahh/grace-git/master/scripts/install.ps1 -UseB | iex
-```
+## What Grace Is Not
 
-The Windows installer places `grace.exe` in `%LOCALAPPDATA%\Programs\Grace` and adds that folder to your user PATH. The macOS/Linux installer uses `/usr/local/bin` when writable, otherwise `~/.local/bin`.
+Grace is not a Git replacement.
+
+Grace does not invent a new repository format, hide Git compatibility, or store secret state inside your project. Each command maps to a normal Git command and runs through the Git already installed on your machine.
+
+If Git can work in your repository, Grace can hold court there.
 
 ## Releasing
 
 Create and push a version tag:
 
 ```sh
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 GitHub Actions will publish release archives for:
@@ -80,6 +175,8 @@ GitHub Actions will publish release archives for:
 
 ## Development
 
+Grace is written in Go and uses Cobra for the CLI.
+
 ```sh
 go mod tidy
 go build ./...
@@ -87,3 +184,7 @@ go test ./...
 ```
 
 Git must be installed and available on `PATH`.
+
+## Tagline
+
+Grace: turn Git into a royal language.

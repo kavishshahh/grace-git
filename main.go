@@ -1,6 +1,6 @@
 package main
 
-import "github.com/kavis/grace/cmd"
+import "github.com/kavishshahh/grace-git/cmd"
 
 func main() {
 	cmd.Execute()

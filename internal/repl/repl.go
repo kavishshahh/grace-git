@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/chzyer/readline"
-	"github.com/kavis/grace/internal/output"
+	"github.com/kavishshahh/grace-git/internal/output"
 	"github.com/spf13/cobra"
 )
 

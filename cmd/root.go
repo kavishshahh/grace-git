@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/kavis/grace/internal/git"
-	"github.com/kavis/grace/internal/output"
-	"github.com/kavis/grace/internal/repl"
+	"github.com/kavishshahh/grace-git/internal/git"
+	"github.com/kavishshahh/grace-git/internal/output"
+	"github.com/kavishshahh/grace-git/internal/repl"
 	"github.com/spf13/cobra"
 )
 

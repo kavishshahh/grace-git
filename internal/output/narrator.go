@@ -6,8 +6,8 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/kavis/grace/internal/git"
-	"github.com/kavis/grace/internal/royal"
+	"github.com/kavishshahh/grace-git/internal/git"
+	"github.com/kavishshahh/grace-git/internal/royal"
 )
 
 type NarratedError struct {

@@ -1,4 +1,4 @@
-module github.com/kavis/grace
+module github.com/kavishshahh/grace-git
 
 go 1.26
 

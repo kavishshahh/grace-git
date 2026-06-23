@@ -21,6 +21,7 @@ Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=lowest
+ChangesEnvironment=yes
 ArchitecturesAllowed={#InstallerArch}
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\{#MyAppExeName}
@@ -38,7 +39,10 @@ Name: "{group}\Grace"; Filename: "{app}\{#MyAppExeName}"
 Name: "{group}\Uninstall Grace"; Filename: "{uninstallexe}"
 
 [Run]
-Filename: "{cmd}"; Parameters: "/K ""{app}\{#MyAppExeName} --help"""; Description: "Open Grace help"; Flags: postinstall skipifsilent nowait unchecked
+Filename: "{cmd}"; Parameters: "/K ""{#MyAppExeName} --help"""; WorkingDir: "{app}"; Description: "Open Grace help"; Flags: postinstall skipifsilent nowait unchecked
+
+[Registry]
+Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; ValueData: "{code:PathWithGrace}"; Check: NeedsGracePath; Flags: preservestringtype
 
 [Code]
 const
@@ -79,6 +83,33 @@ begin
       Exit;
     end;
   end;
+end;
+
+function NeedsGracePath(): Boolean;
+var
+  ExistingPath: string;
+begin
+  if not RegQueryStringValue(HKEY_CURRENT_USER, EnvKey, 'Path', ExistingPath) then
+    ExistingPath := '';
+
+  Result := not PathContains(ExistingPath, ExpandConstant('{app}'));
+end;
+
+function PathWithGrace(Param: string): string;
+var
+  ExistingPath: string;
+  InstallPath: string;
+begin
+  InstallPath := ExpandConstant('{app}');
+  if not RegQueryStringValue(HKEY_CURRENT_USER, EnvKey, 'Path', ExistingPath) then
+    ExistingPath := '';
+
+  if ExistingPath = '' then
+    Result := InstallPath
+  else if PathContains(ExistingPath, InstallPath) then
+    Result := ExistingPath
+  else
+    Result := ExistingPath + ';' + InstallPath;
 end;
 
 procedure AddGraceToUserPath();

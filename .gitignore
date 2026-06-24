@@ -1,5 +1,6 @@
 .gocache/
 .gomodcache/
+.grace_history
 dist/
 grace
 grace.exe

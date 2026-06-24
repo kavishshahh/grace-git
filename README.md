@@ -1,5 +1,9 @@
 # Grace
 
+<p align="center">
+  <img src="assets/grace-logo.png" alt="Grace logo" width="360">
+</p>
+
 Turn Git into a royal language.
 
 Grace is a cross-platform CLI that wraps Git in a medieval command style. You still get real Git under the hood, but the experience feels more like commanding a kingdom than interrogating a repository.
@@ -17,6 +21,14 @@ grace dispatch
 
 ⚔️  The decree has reached the distant kingdom.
 ```
+
+## Demo
+
+Watch Grace hold court:
+
+![Grace demo](assets/grace-demo.gif)
+
+[Open the MP4 demo](assets/grace-demo.mp4)
 
 ## The Idea
 
